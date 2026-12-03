@@ -1,0 +1,23 @@
+{
+  "name": "성장일지 · 자립과 자기조절",
+  "short_name": "성장일지",
+  "description": "통제가 아닌 성장과 자기조절만큼 자유가 넓어지는 우리 아이 성장일지",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f8f5",
+  "theme_color": "#2f855a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

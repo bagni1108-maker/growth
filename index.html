@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#2f855a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="성장일지" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <title>성장일지 · 자립과 자기조절</title>
+  <style>
+    :root {
+      --bg: #f4f7f4;
+      --card: #ffffff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --green: #2f855a;
+      --green-soft: #e6f4ec;
+      --green-mid: #38a169;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 36px;
+    }
+    .app {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px 16px 28px;
+    }
+    /* Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #2f855a, #48bb78);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 10px rgba(47, 133, 90, 0.22);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .date-pill {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Kid Switcher */
+    .kid-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kid-btn {
+      border: 2px solid var(--line);
+      background: var(--card);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .kid-btn.active {
+      border-color: var(--green);
+      background: var(--green-soft);
+      box-shadow: 0 4px 12px rgba(47, 133, 90, 0.12);
+    }
+    .kid-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .kid-name { font-size: 15.5px; font-weight: 800; color: var(--ink); }
+    .kid-sub { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+    /* Trust / Freedom Card */
+    .freedom-card {
+      background: linear-gradient(135deg, #276749 0%, #2f855a 55%, #38a169 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 18px 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(47, 133, 90, 0.22);
+    }
+    .freedom-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .freedom-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 8px 0 4px;
+      letter-spacing: -0.02em;
+    }
+    .freedom-desc {
+      font-size: 13px;
+      opacity: 0.92;
+      line-height: 1.45;
+      margin: 0;
+    }
+    .trust-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 13px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .ts-val { font-size: 17px; font-weight: 800; }
+    .ts-lbl { font-size: 11px; opacity: 0.88; margin-top: 2px; font-weight: 600; }
+
+    /* Main Nav Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 5px;
+      border-radius: 15px;
+      margin-bottom: 14px;
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .nav-tab.active {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-btn {
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-btn.primary {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    /* Task List */
+    .task-list { display: flex; flex-direction: column; gap: 9px; }
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .task-item.done {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+    .task-check {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 900;
+      flex-shrink: 0;
+      background: #fff;
+      color: #fff;
+    }
+    .task-item.done .task-check {
+      background: var(--green-mid);
+      border-color: var(--green-mid);
+    }
+    .task-body { flex: 1; min-width: 0; }
+    .task-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .task-item.done .task-title {
+      color: #166534;
+    }
+    .task-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .cat-tag {
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .cat-self { background: var(--blue-soft); color: var(--blue); }
+    .cat-stop { background: var(--amber-soft); color: var(--amber); }
+    .cat-life { background: var(--purple-soft); color: var(--purple); }
+
+    /* Reflection */
+    .mood-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .mood-btn {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      border-radius: 12px;
+      padding: 9px 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--muted);
+    }
+    .mood-btn span.emo { font-size: 20px; }
+    .mood-btn.active {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .note-input {
+      width: 100%;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14px;
+      font-family: inherit;
+      resize: none;
+      outline: none;
+    }
+    .note-input:focus { border-color: var(--green); }
+    .save-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .save-msg { font-size: 12px; color: var(--green); font-weight: 700; }
+
+    /* Self-Regulation Timer */
+    .timer-box {
+      text-align: center;
+      padding: 12px 8px 6px;
+    }
+    .timer-display {
+      font-size: 54px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      margin: 8px 0;
+    }
+    .timer-display.done { color: var(--amber); animation: pulse 1s infinite; }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+    .preset-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .preset-btn {
+      border: 1.5px solid var(--line);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .preset-btn.active {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .timer-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .big-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 22px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .big-btn.green { background: var(--green); color: #fff; }
+    .big-btn.amber { background: var(--amber); color: #fff; }
+    .big-btn.gray { background: #e2e8f0; color: var(--ink); }
+
+    /* Week Strip */
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+    .day-cell {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 4px;
+      background: #f8fafc;
+    }
+    .day-cell.today { border-color: var(--green); background: var(--green-soft); }
+    .day-lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .day-dot { font-size: 18px; margin: 4px 0 2px; }
+    .day-cnt { font-size: 11px; font-weight: 800; color: var(--ink); }
+
+    /* Manage & Stage selector */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .stage-opt {
+      border: 1.5px solid var(--line);
+      border-radius: 13px;
+      padding: 10px 12px;
+      background: #fff;
+      text-align: left;
+      cursor: pointer;
+    }
+    .stage-opt.active {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+    .stage-opt b { font-size: 13.5px; display: block; margin-bottom: 3px; }
+    .stage-opt span { font-size: 11.5px; color: var(--muted); line-height: 1.3; display: block; }
+
+    .manage-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .manage-row input, .manage-row select {
+      border: 1.5px solid var(--line);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+    .manage-row input { flex: 1; min-width: 160px; }
+
+    .task-edit-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--line);
+      gap: 8px;
+      font-size: 13.5px;
+    }
+    .task-edit-item:last-child { border-bottom: none; }
+    .del-btn {
+      border: none;
+      background: #fee2e2;
+      color: #dc2626;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hidden { display: none !important; }
+    .history-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .history-item .h-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-icon">🌱</div>
+      <div>
+        <h1>성장일지</h1>
+        <p>스스로 조절한 만큼 넓어지는 자유</p>
+      </div>
+    </div>
+    <div class="date-pill" id="todayPill"></div>
+  </div>
+
+  <!-- Kid Switcher -->
+  <div class="kid-switch">
+    <button class="kid-btn active" id="btn-k1" onclick="switchKid('k1')">
+      <div class="kid-avatar">👧</div>
+      <div>
+        <div class="kid-name" id="name-k1">첫째 (초6)</div>
+        <div class="kid-sub" id="sub-k1">자기 설계 & 주도권</div>
+      </div>
+    </button>
+    <button class="kid-btn" id="btn-k2" onclick="switchKid('k2')">
+      <div class="kid-avatar">👦</div>
+      <div>
+        <div class="kid-name" id="name-k2">둘째 (초3)</div>
+        <div class="kid-sub" id="sub-k2">몸의 리듬 & 멈춤 연습</div>
+      </div>
+    </button>
+  </div>
+
+  <!-- Freedom / Trust Card -->
+  <div class="freedom-card">
+    <div class="freedom-top">
+      <div class="stage-badge" id="stageBadge">🌱 1단계 · 함께 연습</div>
+      <div style="font-size:12px; opacity:0.9; font-weight:700;" id="freedomGoalPill">다음 단계까지 5일</div>
+    </div>
+    <div class="freedom-title" id="freedomTitle">약속한 시간으로 조절 연습하기</div>
+    <p class="freedom-desc" id="freedomDesc">할 일을 먼저 마치고 알람이 울리면 내 손으로 끄는 연습을 쌓아요.</p>
+    <div class="trust-stats">
+      <div>
+        <div class="ts-val" id="statToday">0 / 5</div>
+        <div class="ts-lbl">오늘의 성장</div>
+      </div>
+      <div>
+        <div class="ts-val" id="statStop">0회</div>
+        <div class="ts-lbl">스스로 멈춤</div>
+      </div>
+      <div>
+        <div class="ts-val" id="statDays">0일</div>
+        <div class="ts-lbl">누적 성장일</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <div class="nav-tabs">
+    <button class="nav-tab active" data-tab="today" onclick="switchTab('today')">🌱 오늘의 성장</button>
+    <button class="nav-tab" data-tab="timer" onclick="switchTab('timer')">⏱️ 조절 타이머</button>
+    <button class="nav-tab" data-tab="review" onclick="switchTab('review')">📊 기록 · 설정</button>
+  </div>
+
+  <!-- TAB 1: TODAY -->
+  <div id="tab-today">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">✨ 오늘 내가 해낸 조절</h2>
+        <span style="font-size:12px; color:var(--muted); font-weight:700;">누르면 바로 기록돼요</span>
+      </div>
+      <div class="task-list" id="taskList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">📝 오늘의 한 줄 회고</h2>
+      </div>
+      <div class="mood-row" id="moodRow">
+        <button class="mood-btn" data-mood="😊 뿌듯" onclick="selectMood('😊 뿌듯')"><span class="emo">😊</span>뿌듯해요</button>
+        <button class="mood-btn" data-mood="😌 평온" onclick="selectMood('😌 평온')"><span class="emo">😌</span>편안해요</button>
+        <button class="mood-btn" data-mood="🤔 아쉬움" onclick="selectMood('🤔 아쉬움')"><span class="emo">🤔</span>아쉬워요</button>
+        <button class="mood-btn" data-mood="😤 힘들었음" onclick="selectMood('😤 힘들었음')"><span class="emo">😤</span>힘들었어요</button>
+      </div>
+      <textarea class="note-input" id="noteInput" rows="2" placeholder="오늘 내가 잘 조절한 순간이나 내일 해보고 싶은 점을 한 줄로 적어 보세요."></textarea>
+      <div class="save-row">
+        <span class="save-msg" id="saveMsg"></span>
+        <button class="pill-btn primary" onclick="saveReflection()">기록 남기기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: SELF-REGULATION TIMER -->
+  <div id="tab-timer" class="hidden">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">⏱️ 내 손으로 끄는 조절 타이머</h2>
+      </div>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 10px; line-height:1.45;">
+        게임이나 영상을 시작할 때 내가 직접 시간을 정하고, 알람이 울리면 <b>누가 말하기 전에 내 손으로 끄기</b>를 연습해요.
+      </p>
+      <div class="timer-box">
+        <div class="timer-display" id="timerDisplay">20:00</div>
+        <div class="preset-row" id="presetRow">
+          <button class="preset-btn" onclick="setTimerMin(15)">15분</button>
+          <button class="preset-btn active" onclick="setTimerMin(20)">20분</button>
+          <button class="preset-btn" onclick="setTimerMin(30)">30분</button>
+          <button class="preset-btn" onclick="setTimerMin(45)">45분</button>
+          <button class="preset-btn" onclick="setTimerMin(60)">60분</button>
+        </div>
+        <div class="timer-actions">
+          <button class="big-btn green" id="timerStartBtn" onclick="toggleTimer()">▶ 타이머 시작</button>
+          <button class="big-btn gray" onclick="resetTimer()">초기화</button>
+        </div>
+        <div style="margin-top:16px; padding-top:14px; border-top:1px dashed var(--line);">
+          <button class="big-btn amber" style="width:100%;" onclick="logSelfStop()">✋ 정한 시간에 내 손으로 껐어요! (성공 기록)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: REVIEW & SETTINGS -->
+  <div id="tab-review" class="hidden">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">📅 최근 7일 성장 발자국</h2>
+      </div>
+      <div class="week-grid" id="weekGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">💬 최근 한 줄 회고</h2>
+      </div>
+      <div id="recentNotes"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">🪜 자율·신뢰 단계 조정 (함께 대화 후 변경)</h2>
+      </div>
+      <p style="font-size:12.5px; color:var(--muted); margin:0 0 10px; line-height:1.45;">
+        일주일에 한 번 같이 보면서 <i>"스스로 조절한 만큼 다음 자유를 열어 볼까?"</i> 이야기 나눈 뒤 단계를 올려 주세요.
+      </p>
+      <div class="stage-grid" id="stageGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">🛠️ 아이별 과업 맞춤 설정</h2>
+      </div>
+      <div class="manage-row">
+        <input type="text" id="newTaskTitle" placeholder="새 성장 과업 입력 (예: 잠들기 전 책 읽기)" />
+        <select id="newTaskCat">
+          <option value="self">자기설계</option>
+          <option value="stop">멈춤·조절</option>
+          <option value="life">생활자립</option>
+        </select>
+        <button class="pill-btn primary" onclick="addTask()">추가</button>
+      </div>
+      <div id="manageTaskList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">⚙️ 이름 설정 · 데이터 백업</h2>
+      </div>
+      <div class="manage-row">
+        <input type="text" id="editNameInput" placeholder="아이 이름/별명 수정" />
+        <button class="pill-btn" onclick="saveKidName()">이름 저장</button>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+        <button class="pill-btn" onclick="exportBackup()">📤 JSON 백업 저장</button>
+        <label class="pill-btn" style="display:inline-flex; align-items:center;">
+          📥 백업 불러오기
+          <input type="file" accept=".json" onchange="importBackup(event)" style="display:none;" />
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const STAGES = [
+  { lv: 1, icon: "🌱", name: "1단계 · 함께 연습", title: "약속한 시간으로 조절 연습하기", desc: "할 일을 먼저 마치고 알람이 울리면 내 손으로 끄는 연습을 차곡차곡 쌓아요.", nextTarget: 7 },
+  { lv: 2, icon: "🌿", name: "2단계 · 스스로 멈추기", title: "알람 울리면 내 손으로 끄기", desc: "누가 말하지 않아도 정한 시간에 스스로 멈추면, 사용할 수 있는 시간 선택권이 넓어져요.", nextTarget: 15 },
+  { lv: 3, icon: "🌳", name: "3단계 · 내가 짠 시간표", title: "하루 계획과 게임 시간 직접 정하기", desc: "일주일 중 원하는 날은 내가 직접 시간표를 짜고 책임을 지는 자율 단계예요.", nextTarget: 30 },
+  { lv: 4, icon: "🌟", name: "4단계 · 자립 & 통제 졸업", title: "스스로 조절하며 자유롭게 쓰기", desc: "시간 제한 없이도 내 생활 리듬과 쉼을 스스로 지킬 수 있는 믿음의 단계예요!", nextTarget: 999 }
+];
+
+const DEFAULT_DATA = {
+  activeKid: "k1",
+  kids: {
+    k1: {
+      name: "첫째 (초6)",
+      sub: "자기 설계 & 주도권",
+      stage: 2,
+      stopCount: 0,
+      tasks: [
+        { id: "k1_1", title: "오늘 할 일 순서 내가 정하고 먼저 시작하기", cat: "self" },
+        { id: "k1_2", title: "게임·영상 약속 시간 되면 내 손으로 끄기", cat: "stop" },
+        { id: "k1_3", title: "잠들기 30분 전 기기 내려놓고 쉬기", cat: "stop" },
+        { id: "k1_4", title: "내일 준비물·내 공간 내 기준대로 챙기기", cat: "life" },
+        { id: "k1_5", title: "내가 정한 공부·휴식 리듬 지켜보기", cat: "self" }
+      ]
+    },
+    k2: {
+      name: "둘째 (초3)",
+      sub: "몸의 리듬 & 멈춤 연습",
+      stage: 1,
+      stopCount: 0,
+      tasks: [
+        { id: "k2_1", title: "게임·만화 보다가 알람 울리면 1분 안에 끄기", cat: "stop" },
+        { id: "k2_2", title: "화나거나 답답할 때 5초 숨 고르고 말하기", cat: "stop" },
+        { id: "k2_3", title: "내가 놀고 쓴 물건 제자리에 정리하기", cat: "life" },
+        { id: "k2_4", title: "물 마시기·몸 움직이기 등 내 몸 돌보기", cat: "life" },
+        { id: "k2_5", title: "내일 가방·준비물·입을 옷 스스로 확인하기", cat: "self" }
+      ]
+    }
+  },
+  days: {} // { "2026-12-03": { k1: { doneIds: [], mood: "", note: "" }, k2: ... } }
+};
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem("growth_journal_v1");
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.kids) return parsed;
+    }
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_DATA));
+}
+
+function saveState() {
+  localStorage.setItem("growth_journal_v1", JSON.stringify(state));
+}
+
+function todayStr(offset = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + offset);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function getDayRecord(dateKey, kidId) {
+  if (!state.days[dateKey]) state.days[dateKey] = {};
+  if (!state.days[dateKey][kidId]) state.days[dateKey][kidId] = { doneIds: [], mood: "", note: "" };
+  return state.days[dateKey][kidId];
+}
+
+function switchKid(kidId) {
+  state.activeKid = kidId;
+  saveState();
+  renderAll();
+}
+
+function switchTab(tab) {
+  document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  ["today", "timer", "review"].forEach(t => {
+    document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+  });
+  if (tab === "review") renderReview();
+}
+
+function toggleTask(taskId) {
+  const rec = getDayRecord(todayStr(), state.activeKid);
+  const idx = rec.doneIds.indexOf(taskId);
+  if (idx >= 0) rec.doneIds.splice(idx, 1);
+  else rec.doneIds.push(taskId);
+  saveState();
+  renderAll();
+}
+
+function selectMood(mood) {
+  const rec = getDayRecord(todayStr(), state.activeKid);
+  rec.mood = rec.mood === mood ? "" : mood;
+  saveState();
+  renderReflection();
+}
+
+function saveReflection() {
+  const rec = getDayRecord(todayStr(), state.activeKid);
+  rec.note = document.getElementById("noteInput").value.trim();
+  saveState();
+  const msg = document.getElementById("saveMsg");
+  msg.textContent = "오늘 기록을 저장했어요!";
+  setTimeout(() => { msg.textContent = ""; }, 2200);
+}
+
+function catBadge(cat) {
+  if (cat === "self") return `<span class="cat-tag cat-self">자기설계</span>`;
+  if (cat === "stop") return `<span class="cat-tag cat-stop">멈춤·조절</span>`;
+  return `<span class="cat-tag cat-life">생활자립</span>`;
+}
+
+function renderAll() {
+  const d = new Date();
+  const wdays = ["일","월","화","수","목","금","토"];
+  document.getElementById("todayPill").textContent = `${d.getMonth()+1}월 ${d.getDate()}일 (${wdays[d.getDay()]})`;
+
+  const kidId = state.activeKid;
+  const kid = state.kids[kidId];
+  document.getElementById("btn-k1").classList.toggle("active", kidId === "k1");
+  document.getElementById("btn-k2").classList.toggle("active", kidId === "k2");
+  document.getElementById("name-k1").textContent = state.kids.k1.name;
+  document.getElementById("name-k2").textContent = state.kids.k2.name;
+
+  // Stage card
+  const st = STAGES.find(s => s.lv === kid.stage) || STAGES[0];
+  document.getElementById("stageBadge").textContent = `${st.icon} ${st.name}`;
+  document.getElementById("freedomTitle").textContent = st.title;
+  document.getElementById("freedomDesc").textContent = st.desc;
+
+  const rec = getDayRecord(todayStr(), kidId);
+  const doneCount = kid.tasks.filter(t => rec.doneIds.includes(t.id)).length;
+  document.getElementById("statToday").textContent = `${doneCount} / ${kid.tasks.length}`;
+  document.getElementById("statStop").textContent = `${kid.stopCount || 0}회`;
+
+  // Count active days
+  let activeDays = 0;
+  for (const dk in state.days) {
+    const r = state.days[dk][kidId];
+    if (r && (r.doneIds.length > 0 || r.note)) activeDays++;
+  }
+  document.getElementById("statDays").textContent = `${activeDays}일`;
+  const left = Math.max(0, st.nextTarget - (kid.stopCount || 0));
+  document.getElementById("freedomGoalPill").textContent = st.lv >= 4 ? "최고 자립 단계!" : `다음 단계 연습 ${kid.stopCount || 0}/${st.nextTarget}회`;
+
+  // Tasks
+  const listEl = document.getElementById("taskList");
+  listEl.innerHTML = kid.tasks.map(t => {
+    const isDone = rec.doneIds.includes(t.id);
+    return `
+      <div class="task-item ${isDone ? "done" : ""}" onclick="toggleTask('${t.id}')">
+        <div class="task-check">${isDone ? "✓" : ""}</div>
+        <div class="task-body">
+          <div class="task-title">${escapeHtml(t.title)}</div>
+          <div class="task-meta">${catBadge(t.cat)}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  renderReflection();
+  renderReview();
+}
+
+function renderReflection() {
+  const rec = getDayRecord(todayStr(), state.activeKid);
+  document.querySelectorAll("#moodRow .mood-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.mood === rec.mood);
+  });
+  document.getElementById("noteInput").value = rec.note || "";
+}
+
+function renderReview() {
+  const kidId = state.activeKid;
+  const kid = state.kids[kidId];
+  const wdays = ["일","월","화","수","목","금","토"];
+
+  // 7-day strip
+  let weekHtml = "";
+  for (let i = -6; i <= 0; i++) {
+    const dk = todayStr(i);
+    const dt = new Date(); dt.setDate(dt.getDate() + i);
+    const r = getDayRecord(dk, kidId);
+    const cnt = r.doneIds.length;
+    const dot = cnt >= 4 ? "🌳" : cnt >= 2 ? "🌿" : cnt >= 1 ? "🌱" : "·";
+    weekHtml += `
+      <div class="day-cell ${i === 0 ? "today" : ""}">
+        <div class="day-lbl">${dt.getDate()}(${wdays[dt.getDay()]})</div>
+        <div class="day-dot">${dot}</div>
+        <div class="day-cnt">${cnt}개</div>
+      </div>
+    `;
+  }
+  document.getElementById("weekGrid").innerHTML = weekHtml;
+
+  // Recent notes
+  const keys = Object.keys(state.days).sort().reverse();
+  const notes = [];
+  for (const dk of keys) {
+    const r = state.days[dk][kidId];
+    if (r && (r.note || r.mood)) {
+      notes.push({ date: dk, mood: r.mood, note: r.note, cnt: r.doneIds.length });
+    }
+    if (notes.length >= 6) break;
+  }
+  document.getElementById("recentNotes").innerHTML = notes.length
+    ? notes.map(n => `
+      <div class="history-item">
+        <div class="h-top"><span>${n.date} ${n.mood || ""}</span><span>과업 ${n.cnt}개</span></div>
+        <div>${escapeHtml(n.note || "(기분만 기록함)")}</div>
+      </div>
+    `).join("")
+    : `<div style="font-size:13px; color:var(--muted);">아직 남긴 회고가 없어요. 오늘의 한 줄 회고를 적어 보세요!</div>`;
+
+  // Stage selector
+  document.getElementById("stageGrid").innerHTML = STAGES.map(s => `
+    <button class="stage-opt ${kid.stage === s.lv ? "active" : ""}" onclick="setStage(${s.lv})">
+      <b>${s.icon} ${s.name}</b>
+      <span>${s.title}</span>
+    </button>
+  `).join("");
+
+  // Manage tasks
+  document.getElementById("manageTaskList").innerHTML = kid.tasks.map(t => `
+    <div class="task-edit-item">
+      <span>${catBadge(t.cat)} ${escapeHtml(t.title)}</span>
+      <button class="del-btn" onclick="deleteTask('${t.id}')">삭제</button>
+    </div>
+  `).join("");
+
+  document.getElementById("editNameInput").value = kid.name;
+}
+
+function setStage(lv) {
+  state.kids[state.activeKid].stage = lv;
+  saveState();
+  renderAll();
+}
+
+function addTask() {
+  const title = document.getElementById("newTaskTitle").value.trim();
+  const cat = document.getElementById("newTaskCat").value;
+  if (!title) return;
+  const kid = state.kids[state.activeKid];
+  kid.tasks.push({ id: "t_" + Date.now(), title, cat });
+  document.getElementById("newTaskTitle").value = "";
+  saveState();
+  renderAll();
+}
+
+function deleteTask(id) {
+  const kid = state.kids[state.activeKid];
+  kid.tasks = kid.tasks.filter(t => t.id !== id);
+  saveState();
+  renderAll();
+}
+
+function saveKidName() {
+  const val = document.getElementById("editNameInput").value.trim();
+  if (!val) return;
+  state.kids[state.activeKid].name = val;
+  saveState();
+  renderAll();
+}
+
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `성장일지_백업_${todayStr()}.json`;
+  a.click();
+}
+
+function importBackup(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (parsed && parsed.kids) {
+        state = parsed;
+        saveState();
+        renderAll();
+        alert("백업을 성공적으로 불러왔어요!");
+      }
+    } catch (e) {
+      alert("백업 파일 형식을 확인해 주세요.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+// Timer logic
+let timerMin = 20;
+let timerSec = 20 * 60;
+let timerId = null;
+
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function setTimerMin(m) {
+  if (timerId) return;
+  timerMin = m;
+  timerSec = m * 60;
+  document.getElementById("timerDisplay").classList.remove("done");
+  document.getElementById("timerDisplay").textContent = formatTime(timerSec);
+  document.querySelectorAll("#presetRow .preset-btn").forEach(b => {
+    b.classList.toggle("active", b.textContent === m + "분");
+  });
+}
+
+function playChime() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [523.25, 659.25, 783.99].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.18, ctx.currentTime + i * 0.18);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.18 + 0.5);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + i * 0.18);
+      osc.stop(ctx.currentTime + i * 0.18 + 0.55);
+    });
+  } catch (e) {}
+}
+
+function toggleTimer() {
+  const btn = document.getElementById("timerStartBtn");
+  if (timerId) {
+    clearInterval(timerId);
+    timerId = null;
+    btn.textContent = "▶ 이어서 시작";
+    return;
+  }
+  if (timerSec <= 0) timerSec = timerMin * 60;
+  document.getElementById("timerDisplay").classList.remove("done");
+  btn.textContent = "⏸ 잠시 멈춤";
+  timerId = setInterval(() => {
+    timerSec--;
+    document.getElementById("timerDisplay").textContent = formatTime(Math.max(0, timerSec));
+    if (timerSec <= 0) {
+      clearInterval(timerId);
+      timerId = null;
+      btn.textContent = "▶ 다시 시작";
+      document.getElementById("timerDisplay").classList.add("done");
+      playChime();
+    }
+  }, 1000);
+}
+
+function resetTimer() {
+  if (timerId) { clearInterval(timerId); timerId = null; }
+  timerSec = timerMin * 60;
+  document.getElementById("timerStartBtn").textContent = "▶ 타이머 시작";
+  document.getElementById("timerDisplay").classList.remove("done");
+  document.getElementById("timerDisplay").textContent = formatTime(timerSec);
+}
+
+function logSelfStop() {
+  const kid = state.kids[state.activeKid];
+  kid.stopCount = (kid.stopCount || 0) + 1;
+  // Also auto-check any "stop" task if unchecked today
+  const rec = getDayRecord(todayStr(), state.activeKid);
+  const stopTask = kid.tasks.find(t => t.cat === "stop" && !rec.doneIds.includes(t.id));
+  if (stopTask) rec.doneIds.push(stopTask.id);
+  saveState();
+  resetTimer();
+  renderAll();
+  alert(`👏 멋져요! 스스로 멈춘 기록이 ${kid.stopCount}회로 늘었어요.`);
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+}
+
+renderAll();
+</script>
+</body>
+</html>
